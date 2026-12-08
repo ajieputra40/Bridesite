@@ -1,264 +1,303 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>bridesite.id | Wedding Invitation Templates</title>
-  <meta name="description" content="Preview local bridesite.id wedding invitation templates with dummy Groom & Bride content.">
+  <title>bridesite.id — Digital Wedding Invitation</title>
+  <meta name="description" content="Sistem ERP dan aplikasi wedding planner terintegrasi untuk mengelola operasional bisnis hingga persiapan pernikahan.">
   <link rel="icon" href="shared/logo.png">
   <link rel="apple-touch-icon" href="shared/logo.png">
+  <link rel="preload" as="image" href="bg-poster.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #181512;
-      --muted: #746a5f;
-      --paper: #f7f1e8;
-      --cream: #fffaf1;
-      --line: rgba(24, 21, 18, 0.14);
-      --accent: #9a6a43;
-      --shadow: 0 28px 90px rgba(41, 31, 22, 0.16);
+      --ink: #231f20;
+      --muted: #4a4446;
+      --rose: #f1839c;
+      --rose-deep: #d9647f;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
+    html,
     body {
       margin: 0;
-      min-height: 100vh;
-      color: var(--ink);
-      font-family: Georgia, 'Times New Roman', serif;
-      background:
-        radial-gradient(circle at top left, rgba(154, 106, 67, 0.22), transparent 32rem),
-        linear-gradient(135deg, #fffaf1 0%, #f2e3d2 48%, #e7d2bb 100%);
+      height: 100%;
     }
 
-    a { color: inherit; text-decoration: none; }
-
-    .page {
-      width: min(1320px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 32px 0 64px;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 64px;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-
-    .brand img {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.45);
-      padding: 6px;
-    }
-
-    .nav-link {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 11px 16px;
-      color: var(--muted);
-      background: rgba(255, 250, 241, 0.54);
-      backdrop-filter: blur(12px);
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
-      gap: 42px;
-      align-items: end;
-      margin-bottom: 42px;
-    }
-
-    .eyebrow {
-      margin: 0 0 16px;
-      color: var(--accent);
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      max-width: 880px;
-      margin: 0;
-      font-size: clamp(54px, 9vw, 128px);
-      line-height: 0.9;
-      letter-spacing: -0.075em;
-    }
-
-    .hero-copy {
-      margin: 0;
-      color: var(--muted);
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: clamp(16px, 2vw, 20px);
-      line-height: 1.65;
-    }
-
-    .templates {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .card {
+    body {
       position: relative;
-      display: flex;
-      min-height: 520px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 34px;
-      background: rgba(255, 250, 241, 0.72);
-      box-shadow: var(--shadow);
-    }
-
-    .preview {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      background: #211b16;
-    }
-
-    .preview iframe {
-      width: 200%;
-      height: 200%;
-      border: 0;
-      pointer-events: none;
-      transform: scale(0.5);
-      transform-origin: top left;
-      filter: saturate(0.88) contrast(0.92);
-    }
-
-    .preview::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(24, 21, 18, 0.04) 0%, rgba(24, 21, 18, 0.24) 42%, rgba(24, 21, 18, 0.88) 100%);
-    }
-
-    .card-body {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      width: 100%;
-      flex-direction: column;
-      justify-content: flex-end;
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
       padding: 24px;
-      color: #fffaf1;
-    }
-
-    .card-label {
-      margin: 0 0 8px;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      opacity: 0.78;
-    }
-
-    .card h2 {
-      margin: 0 0 10px;
-      font-size: clamp(30px, 4vw, 44px);
-      line-height: 0.94;
-      letter-spacing: -0.05em;
-    }
-
-    .mood {
-      min-height: 36px;
-      margin: 0 0 18px;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 12px;
-      line-height: 1.5;
-      opacity: 0.82;
-    }
-
-    .button {
-      display: inline-flex;
-      width: fit-content;
-      align-items: center;
-      border-radius: 999px;
-      padding: 12px 16px;
+      overflow: hidden;
       color: var(--ink);
-      background: var(--cream);
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 13px;
-      font-weight: 800;
+      font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #fff8fa 0%, #ffffff 55%, #fdf2f5 100%);
     }
 
-    .footer {
-      margin-top: 32px;
-      color: var(--muted);
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 14px;
+    /* Background video stack */
+    .video-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .video-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.4s ease-in-out;
+      transform: scale(1.25);
+    }
+
+    .video-layer.is-active {
+      opacity: 1;
+    }
+
+    /* White filter overlay so the videos appear soft and subtle */
+    .white-filter {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+
+    /* Centered transparent container */
+    .center-card {
+      position: relative;
+      z-index: 2;
+      width: min(460px, 100%);
+      padding: 24px 16px;
+      background: transparent;
       text-align: center;
+      animation: fadeUp 0.7s ease-out both;
     }
 
-    @media (max-width: 1120px) {
-      .templates { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .logo-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; gap: 22px; }
-      .templates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .logo-img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
     }
 
-    @media (max-width: 640px) {
-      .page { width: min(100% - 22px, 1320px); padding-top: 18px; }
-      .nav { margin-bottom: 42px; }
-      .nav-link { display: none; }
-      .templates { grid-template-columns: 1fr; }
-      .card { min-height: 440px; border-radius: 28px; }
+    .brand-name {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .tagline {
+      margin: 0 auto 30px;
+      max-width: 340px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 150px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+      box-shadow: 0 10px 24px rgba(35, 31, 32, 0.16);
+    }
+
+    .btn-primary:hover {
+      background: #373133;
+      border-color: #373133;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--ink);
+      border: 1px solid rgba(35, 31, 32, 0.22);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .btn-secondary:hover {
+      background: #ffffff;
+      border-color: var(--rose);
+      color: var(--rose-deep);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .center-card {
+        padding: 20px 8px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="page">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="brand" href="/">
-        <img src="shared/logo.png" alt="bridesite.id logo">
-        <span>bridesite.id</span>
+  <div class="video-bg" aria-hidden="true">
+    <video id="bgVideoA" class="video-layer is-active" poster="bg-poster.jpg" autoplay muted playsinline preload="auto"></video>
+    <video id="bgVideoB" class="video-layer" muted playsinline preload="none"></video>
+  </div>
+
+  <div class="white-filter" aria-hidden="true"></div>
+
+  <main class="center-card">
+    <div class="logo-wrap">
+      <img class="logo-img" src="shared/logo.png" alt="Logo bridesite.id">
+      <h1 class="brand-name">bridesite.id</h1>
+    </div>
+
+    <p class="tagline">
+      Sistem ERP dan aplikasi wedding planner terintegrasi untuk mengelola operasional bisnis hingga persiapan pernikahan.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://app.bridesite.id/" target="_blank" rel="noopener noreferrer">
+        Buka App
       </a>
-      <a class="nav-link" href="alfian-riesa/">View live invitation</a>
-    </nav>
-
-    <section class="hero" aria-labelledby="page-title">
-      <div>
-        <p class="eyebrow">Wedding Invitation Templates</p>
-        <h1 id="page-title">Local template collection.</h1>
-      </div>
-      <p class="hero-copy">All previews are local bridesite.id templates with the same dummy Groom & Bride content, ready to duplicate and customize for real wedding invitations.</p>
-    </section>
-
-    <section class="templates" aria-label="Template previews">
-      <article class="card"><div class="preview" aria-hidden="true"><iframe src="templates/template-sunny/" title="Sunny template preview" loading="lazy"></iframe></div><div class="card-body"><p class="card-label">Template 01</p><h2>Sunny</h2><p class="mood">Vibrant • Outdoor • Cheerful</p><a class="button" href="templates/template-sunny/">Open Preview</a></div></article>
-      <article class="card"><div class="preview" aria-hidden="true"><iframe src="templates/template-harmony/" title="Harmony template preview" loading="lazy"></iframe></div><div class="card-body"><p class="card-label">Template 02</p><h2>Harmony</h2><p class="mood">Elegant • Warm • Rustic</p><a class="button" href="templates/template-harmony/">Open Preview</a></div></article>
-      <article class="card"><div class="preview" aria-hidden="true"><iframe src="templates/template-arcana/" title="Arcana template preview" loading="lazy"></iframe></div><div class="card-body"><p class="card-label">Template 03</p><h2>Arcana</h2><p class="mood">Nature • Lush • Dreamy</p><a class="button" href="templates/template-arcana/">Open Preview</a></div></article>
-      <article class="card"><div class="preview" aria-hidden="true"><iframe src="templates/template-paradise/" title="Paradise template preview" loading="lazy"></iframe></div><div class="card-body"><p class="card-label">Template 04</p><h2>Paradise</h2><p class="mood">Dreamy • Coastal • Soft</p><a class="button" href="templates/template-paradise/">Open Preview</a></div></article>
-      <article class="card"><div class="preview" aria-hidden="true"><iframe src="templates/template-sienna/" title="Sienna template preview" loading="lazy"></iframe></div><div class="card-body"><p class="card-label">Template 05</p><h2>Sienna</h2><p class="mood">Majestic • Classic • Timeless</p><a class="button" href="templates/template-sienna/">Open Preview</a></div></article>
-      <article class="card"><div class="preview" aria-hidden="true"><iframe src="templates/template-roseline/" title="Roseline template preview" loading="lazy"></iframe></div><div class="card-body"><p class="card-label">Template 06</p><h2>Roseline</h2><p class="mood">Romantic • Blush • Soft</p><a class="button" href="templates/template-roseline/">Open Preview</a></div></article>
-      <article class="card"><div class="preview" aria-hidden="true"><iframe src="templates/template-aether-blue/" title="Aether Blue template preview" loading="lazy"></iframe></div><div class="card-body"><p class="card-label">Template 07</p><h2>Aether Blue</h2><p class="mood">Fresh • Airy • Breezy</p><a class="button" href="templates/template-aether-blue/">Open Preview</a></div></article>
-      <article class="card"><div class="preview" aria-hidden="true"><iframe src="templates/template-aether-red/" title="Aether Red template preview" loading="lazy"></iframe></div><div class="card-body"><p class="card-label">Template 08</p><h2>Aether Red</h2><p class="mood">Romantic • Bold • Passionate</p><a class="button" href="templates/template-aether-red/">Open Preview</a></div></article>
-      <article class="card"><div class="preview" aria-hidden="true"><iframe src="templates/template-bridesite-luxe/" title="bridesite.id Luxe template preview" loading="lazy"></iframe></div><div class="card-body"><p class="card-label">Template 09</p><h2>bridesite.id Luxe</h2><p class="mood">Luxe • Modern • Editorial</p><a class="button" href="templates/template-bridesite-luxe/">Open Preview</a></div></article>
-      <article class="card"><div class="preview" aria-hidden="true"><iframe src="templates/template-heritage/" title="Heritage template preview" loading="lazy"></iframe></div><div class="card-body"><p class="card-label">Template 10</p><h2>Heritage</h2><p class="mood">Traditional • Warm • Noble</p><a class="button" href="templates/template-heritage/">Open Preview</a></div></article>
-      <article class="card"><div class="preview" aria-hidden="true"><iframe src="templates/template-velvet/" title="Velvet template preview" loading="lazy"></iframe></div><div class="card-body"><p class="card-label">Template 11</p><h2>Velvet</h2><p class="mood">Deep • Elegant • Dramatic</p><a class="button" href="templates/template-velvet/">Open Preview</a></div></article>
-      <article class="card"><div class="preview" aria-hidden="true"><iframe src="templates/template-sora/" title="Sora template preview" loading="lazy"></iframe></div><div class="card-body"><p class="card-label">Template 12</p><h2>Sora</h2><p class="mood">Minimal • Light • Serene</p><a class="button" href="templates/template-sora/">Open Preview</a></div></article>
-      <article class="card"><div class="preview" aria-hidden="true"><iframe src="templates/template-zen/" title="Zen template preview" loading="lazy"></iframe></div><div class="card-body"><p class="card-label">Template 13</p><h2>Zen</h2><p class="mood">Calm • Natural • Balanced</p><a class="button" href="templates/template-zen/">Open Preview</a></div></article>
-    </section>
-
-    <p class="footer">© 2026 bridesite.id. Local wedding invitation template previews.</p>
+      <a class="btn btn-secondary" href="https://admin.bridesite.id/" target="_blank" rel="noopener noreferrer">
+        Admin Portal
+      </a>
+    </div>
   </main>
+
+  <script>
+    (function () {
+      // Daftar video background (menggunakan versi web-optimized dari bg.mp4)
+      const videoSources = [
+        'bg-web.mp4'
+      ];
+
+      const ROTATE_INTERVAL_MS = 8000;
+      const layers = [
+        document.getElementById('bgVideoA'),
+        document.getElementById('bgVideoB')
+      ];
+
+      if (!videoSources.length || !layers[0] || !layers[1]) return;
+
+      let activeLayerIndex = 0;
+      let currentSourceIndex = 0;
+      let timerId = null;
+
+      function loadAndPlay(videoEl, src) {
+        if (videoEl.getAttribute('src') !== src) {
+          videoEl.setAttribute('src', src);
+          videoEl.load();
+        }
+        const playPromise = videoEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function () {});
+        }
+      }
+
+      function switchToNextVideo() {
+        if (videoSources.length < 2) return;
+
+        const nextSourceIndex = (currentSourceIndex + 1) % videoSources.length;
+        const nextLayerIndex = activeLayerIndex === 0 ? 1 : 0;
+
+        const currentLayer = layers[activeLayerIndex];
+        const nextLayer = layers[nextLayerIndex];
+
+        loadAndPlay(nextLayer, videoSources[nextSourceIndex]);
+        nextLayer.classList.add('is-active');
+        currentLayer.classList.remove('is-active');
+
+        activeLayerIndex = nextLayerIndex;
+        currentSourceIndex = nextSourceIndex;
+
+        scheduleNext();
+      }
+
+      function scheduleNext() {
+        clearTimeout(timerId);
+        if (videoSources.length > 1) {
+          timerId = setTimeout(switchToNextVideo, ROTATE_INTERVAL_MS);
+        }
+      }
+
+      // Start first video
+      loadAndPlay(layers[0], videoSources[0]);
+      if (videoSources.length === 1) {
+        layers[0].loop = true;
+      } else {
+        layers.forEach(function (layer) {
+          layer.addEventListener('ended', function () {
+            if (layer === layers[activeLayerIndex]) {
+              switchToNextVideo();
+            }
+          });
+        });
+        scheduleNext();
+      }
+    })();
+  </script>
 </body>
 </html>
