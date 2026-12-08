@@ -32,6 +32,9 @@ jobs:
           cp -R clients/* dist/
           cp -R shared dist/shared
           cp -R templates dist/templates
+          cp index.html dist/index.html
+          cp bg-web.mp4 dist/bg-web.mp4
+          cp bg-poster.jpg dist/bg-poster.jpg
           cp CNAME dist/CNAME
 
       - name: Setup Pages
